@@ -1,0 +1,22 @@
+{
+  "name": "host",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5000",
+    "build": "vite build",
+    "preview": "vite preview --port 5000"
+  },
+  "dependencies": {
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2"
+  },
+  "devDependencies": {
+    "@module-federation/vite": "^1.8.1",
+    "@sentry/vite-plugin": "^4.5.0",
+    "@types/react": "^17.0.50",
+    "@types/react-dom": "^17.0.17",
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^5.4.0"
+  }
+}

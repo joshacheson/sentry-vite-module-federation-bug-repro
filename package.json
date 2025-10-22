@@ -1,0 +1,16 @@
+{
+  "name": "sentry-federation-bug-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal reproduction of Sentry Vite Plugin breaking Module Federation",
+  "scripts": {
+    "verify-bug": "node verify-bug.js",
+    "test-reproduction": "echo '🔨 Building remote app...' && cd remote && pnpm build > /dev/null 2>&1 && cd .. && echo '✅ Remote built' && echo '' && echo '🔨 Building host WITHOUT telemetry...' && cd host && BUILD_OUT_DIR=dist-telemetry-off ENABLE_SENTRY_TELEMETRY=false pnpm build > /dev/null 2>&1 && cd .. && echo '✅ Host built (telemetry OFF)' && echo '' && echo '🔨 Building host WITH telemetry...' && cd host && BUILD_OUT_DIR=dist-telemetry-on ENABLE_SENTRY_TELEMETRY=true pnpm build > /dev/null 2>&1 && cd .. && echo '✅ Host built (telemetry ON)' && echo '' && node verify-bug.js",
+    "preview:telemetry-off": "concurrently --names 'remote,host' -c 'blue,green' 'cd remote && vite preview --port 5001' 'cd host && vite preview --outDir dist-telemetry-off --port 5000'",
+    "preview:telemetry-on": "concurrently --names 'remote,host' -c 'blue,green' 'cd remote && vite preview --port 5001' 'cd host && vite preview --outDir dist-telemetry-on --port 5002'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "glob": "^10.3.10"
+  }
+}
